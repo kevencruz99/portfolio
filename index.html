@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Portfólio jogável de Keven Marcos Cruz Nery — Suporte, Infraestrutura de TI e DevOps. Jogue pelo mapa ou leia como página." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b111d'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='12' fill='none' stroke='%23a3e635' stroke-opacity='.55' stroke-width='3'/%3E%3Cpath d='M14 20l14 12-14 12' fill='none' stroke='%23a3e635' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 46h16' stroke='%2322d3ee' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<title>Keven — DevOps | Portfólio Jogável</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0b111d; --panel:#0e1624; --panel2:#111c2e;
+    --line:#1e2c42; --line2:#2a3d5c;
+    --ink:#e8eef7; --muted:#93a4bc; --faint:#5f718c;
+    --lime:#a3e635; --lime-dim:#65a30d;
+    --cyan:#22d3ee; --amber:#fbbf24; --pink:#f472b6; --violet:#a78bfa; --orange:#fb923c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 500px at 85% -5%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(800px 480px at -10% 30%, rgba(163,230,53,.07), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:44px}
+  a{color:var(--cyan)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px 72px}
+
+  /* ---------- HUD ---------- */
+  .hud{
+    position:sticky; top:0; z-index:40;
+    background:rgba(7,11,18,.88); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hud-inner{max-width:1120px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .logo{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:15px; letter-spacing:.04em; white-space:nowrap}
+  .logo .prompt{color:var(--lime)}
+  .logo .cursor{display:inline-block; width:8px; height:15px; background:var(--lime); vertical-align:-2px; margin-left:3px; animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .mode-toggle{display:flex; border:1px solid var(--line2); border-radius:10px; overflow:hidden; margin-left:auto}
+  .mode-toggle button{
+    background:transparent; color:var(--muted); border:0; padding:8px 20px;
+    font-family:"Chakra Petch",sans-serif; font-weight:700; letter-spacing:.12em; font-size:14px;
+  }
+  .mode-toggle button[aria-pressed="true"]{background:var(--lime); color:#101a05}
+  .xp{display:flex; align-items:center; gap:10px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
+  .xp-bar{width:130px; height:10px; border:1px solid var(--line2); border-radius:5px; overflow:hidden; background:var(--panel)}
+  .xp-fill{height:100%; width:0%; background:repeating-linear-gradient(90deg,var(--lime) 0 8px,var(--lime-dim) 8px 10px); transition:width .5s ease}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid; grid-template-columns:1fr 300px; gap:36px; align-items:center; padding:52px 0 34px}
+  .hero .kicker{font-family:"IBM Plex Mono",monospace; color:var(--lime); font-size:13px; letter-spacing:.18em; margin:0 0 14px}
+  .hero h1{
+    font-family:"Chakra Petch",sans-serif; font-weight:700; line-height:.95; margin:0;
+    font-size:clamp(52px,9vw,104px); letter-spacing:.01em; text-transform:uppercase;
+  }
+  .hero h1 .devops{
+    display:block; color:transparent;
+    -webkit-text-stroke:2px var(--lime);
+    text-shadow:0 0 34px rgba(163,230,53,.25);
+  }
+  .hero .sub{color:var(--muted); font-size:clamp(16px,2.4vw,20px); line-height:1.55; max-width:560px; margin:20px 0 24px}
+  .hero .sub strong{color:var(--ink)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink);
+    border:1px solid var(--line2); background:var(--panel); border-radius:999px; padding:7px 13px;
+  }
+  .chip b{color:var(--lime); font-weight:600}
+  .player-card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line2); border-radius:var(--radius); padding:20px; text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .player-card .p1{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.3em; color:var(--amber); margin:0 0 8px}
+  .player-card canvas{image-rendering:pixelated; width:132px; height:165px}
+  .player-card .pname{font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:20px; margin:8px 0 2px}
+  .player-card .pclass{color:var(--muted); font-size:13.5px; margin:0 0 14px}
+  .hp-row{display:flex; align-items:center; gap:8px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted); margin-top:6px; text-align:left}
+  .hp-row span{width:26px}
+  .hp-bar{flex:1; height:9px; border:1px solid var(--line2); border-radius:4px; overflow:hidden; background:#0a0f18}
+  .hp-fill{height:100%}
+  .hp-fill.hp{background:var(--lime); width:100%}
+  .hp-fill.mp{background:var(--cyan); width:78%}
+  .hp-fill.st{background:var(--amber); width:88%}
+
+  /* ---------- Game ---------- */
+  .game-shell{
+    border:1px solid var(--line2); border-radius:18px; overflow:hidden;
+    background:var(--bg2); box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .game-top{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:12px 16px; border-bottom:1px solid var(--line); background:var(--panel);
+  }
+  .game-top .map-name{font-family:"Chakra Petch",sans-serif; font-weight:700; letter-spacing:.1em; font-size:14px}
+  .game-top .map-name em{color:var(--lime); font-style:normal}
+  .controls-hint{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); display:flex; gap:14px; flex-wrap:wrap}
+  kbd{
+    font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink);
+    background:#16233a; border:1px solid var(--line2); border-bottom-width:3px; border-radius:5px; padding:1px 6px;
+  }
+  .quest-log{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--amber)}
+  .stage{position:relative; aspect-ratio:8/5; background:#0a101c}
+  .stage canvas#game{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none}
+  .prompt-bubble{
+    position:absolute; left:50%; bottom:16px; transform:translateX(-50%) translateY(8px);
+    background:rgba(10,16,28,.94); border:1px solid var(--lime); color:var(--ink);
+    font-family:"IBM Plex Mono",monospace; font-size:13px; padding:9px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; white-space:nowrap; max-width:94%;
+  }
+  .prompt-bubble.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .prompt-bubble b{color:var(--lime)}
+  .joystick{
+    position:absolute; left:18px; bottom:18px; width:118px; height:118px; border-radius:50%;
+    border:1.5px solid rgba(147,164,188,.45); background:rgba(14,22,36,.55);
+    display:none; touch-action:none; z-index:5;
+  }
+  .joystick .nub{
+    position:absolute; left:50%; top:50%; width:50px; height:50px; border-radius:50%;
+    background:rgba(163,230,53,.85); transform:translate(-50%,-50%);
+    box-shadow:0 4px 16px rgba(0,0,0,.5);
+  }
+  .interact-btn{
+    position:absolute; right:18px; bottom:18px; z-index:5;
+    width:76px; height:76px; border-radius:50%; border:2px solid var(--line2);
+    background:rgba(14,22,36,.8); color:var(--muted);
+    font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:13px; letter-spacing:.06em;
+    display:none; align-items:center; justify-content:center; text-align:center; line-height:1.15; padding:6px;
+  }
+  .interact-btn.ready{border-color:var(--lime); color:#101a05; background:var(--lime); box-shadow:0 0 26px rgba(163,230,53,.45)}
+  @media (hover:none), (max-width:760px){
+    .joystick{display:block}
+    .interact-btn{display:flex}
+    .controls-hint .kb-only{display:none}
+  }
+  .station-nav{display:flex; flex-wrap:wrap; gap:8px; padding:14px 16px; border-top:1px solid var(--line); background:var(--panel)}
+  .station-nav button{
+    background:var(--panel2); color:var(--muted); border:1px solid var(--line2); border-radius:999px;
+    padding:8px 16px; font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:13.5px; letter-spacing:.05em;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .station-nav button .dot{width:8px; height:8px; border-radius:50%; background:var(--faint)}
+  .station-nav button.visited{color:var(--ink); border-color:var(--lime-dim)}
+  .station-nav button.visited .dot{background:var(--lime); box-shadow:0 0 8px rgba(163,230,53,.8)}
+
+  /* ---------- Read mode / sections ---------- */
+  .read-mode{display:none}
+  body.reading .read-mode{display:block}
+  body.reading .game-shell{display:none}
+  section.phase{padding:44px 0 8px}
+  .phase-head{display:flex; align-items:baseline; gap:16px; margin-bottom:20px; flex-wrap:wrap}
+  .phase-num{
+    font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600; color:#101a05;
+    background:var(--accent,var(--lime)); border-radius:6px; padding:3px 10px; letter-spacing:.1em;
+  }
+  .phase-head h2{font-family:"Chakra Petch",sans-serif; font-size:clamp(28px,4.5vw,40px); margin:0; text-transform:uppercase; letter-spacing:.02em}
+  .phase-head p{color:var(--muted); margin:0; font-size:15px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .stat-list{list-style:none; margin:0; padding:0; display:grid; gap:0}
+  .stat-list li{display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px dashed var(--line); font-size:15px}
+  .stat-list li:last-child{border-bottom:0}
+  .stat-list .k{color:var(--muted); font-family:"IBM Plex Mono",monospace; font-size:13px; padding-top:2px}
+  .stat-list .v{font-weight:600; text-align:right}
+  .attr{margin-bottom:16px}
+  .attr:last-child{margin-bottom:0}
+  .attr-top{display:flex; justify-content:space-between; font-size:14.5px; margin-bottom:6px}
+  .attr-top .lvl{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--lime)}
+  .attr-bar{height:10px; background:#0a0f18; border:1px solid var(--line); border-radius:5px; overflow:hidden}
+  .attr-fill{height:100%; background:repeating-linear-gradient(90deg,var(--cyan) 0 10px,#0e7490 10px 12px)}
+  .attr-fill.mid{background:repeating-linear-gradient(90deg,var(--amber) 0 10px,#b45309 10px 12px)}
+  .power-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:14px}
+  .power{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .power .icon{
+    width:42px; height:42px; border-radius:10px; display:grid; place-items:center; margin-bottom:12px;
+    background:rgba(163,230,53,.12); color:var(--lime);
+  }
+  .power h3{margin:0 0 6px; font-size:16.5px; font-family:"Chakra Petch",sans-serif; letter-spacing:.02em}
+  .power p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.55}
+  .power .tag{
+    display:inline-block; margin-top:12px; font-family:"IBM Plex Mono",monospace; font-size:11px;
+    color:var(--lime); border:1px solid var(--lime-dim); border-radius:999px; padding:2px 9px;
+  }
+  .power.locked{border-style:dashed; background:rgba(14,22,36,.6)}
+  .power.locked .icon{background:rgba(167,139,250,.12); color:var(--violet)}
+  .power.locked .tag{color:var(--violet); border-color:#5b4a8a}
+  .subhead{font-family:"Chakra Petch",sans-serif; font-size:19px; margin:30px 0 14px; letter-spacing:.04em; text-transform:uppercase}
+  .subhead:first-of-type{margin-top:0}
+  .subhead span{color:var(--muted); font-family:"Archivo",sans-serif; text-transform:none; letter-spacing:0; font-size:14px; font-weight:400}
+  .mission{display:flex; gap:18px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; margin-bottom:14px}
+  .mission .m-icon{
+    flex:0 0 48px; width:48px; height:48px; border-radius:12px; display:grid; place-items:center;
+    background:rgba(34,211,238,.12); color:var(--cyan);
+  }
+  .mission.next .m-icon{background:rgba(251,191,36,.12); color:var(--amber)}
+  .mission h3{margin:2px 0 6px; font-size:17.5px; font-family:"Chakra Petch",sans-serif}
+  .mission p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.6}
+  .status{
+    display:inline-block; margin-top:10px; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em;
+    border-radius:999px; padding:3px 10px; border:1px solid;
+  }
+  .status.done{color:var(--lime); border-color:var(--lime-dim)}
+  .status.doing{color:var(--cyan); border-color:#155e75}
+  .status.next{color:var(--amber); border-color:#92600a}
+  .trophy{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; text-align:left}
+  .trophy .t-icon{
+    width:52px; height:52px; border-radius:50%; display:grid; place-items:center; margin-bottom:14px;
+    background:rgba(251,191,36,.13); color:var(--amber); border:1px solid #92600a;
+  }
+  .trophy h3{margin:0 0 6px; font-size:17px; font-family:"Chakra Petch",sans-serif}
+  .trophy p{margin:0; color:var(--muted); font-size:14px; line-height:1.6}
+  .edu-item{display:flex; gap:18px; padding:20px 0; border-bottom:1px dashed var(--line)}
+  .edu-item:last-child{border-bottom:0; padding-bottom:4px}
+  .edu-item:first-child{padding-top:4px}
+  .edu-badge{
+    flex:0 0 auto; font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600;
+    height:fit-content; border-radius:6px; padding:4px 10px; letter-spacing:.06em;
+  }
+  .edu-badge.done{background:var(--lime); color:#101a05}
+  .edu-badge.doing{background:var(--cyan); color:#062a33}
+  .edu-item h3{margin:0 0 4px; font-size:17px; font-family:"Chakra Petch",sans-serif}
+  .edu-item p{margin:0; color:var(--muted); font-size:14.5px; line-height:1.6}
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px}
+  .contact-card{
+    display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--ink);
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px;
+    transition:border-color .15s ease, transform .15s ease; min-height:44px; text-align:left; width:100%;
+  }
+  .contact-card:hover{border-color:var(--lime-dim); transform:translateY(-2px)}
+  .contact-card .c-icon{flex:0 0 44px; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; background:var(--panel2); color:var(--lime)}
+  .contact-card .c-label{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em; color:var(--muted); display:block}
+  .contact-card .c-value{font-weight:600; font-size:15px; word-break:break-all}
+  .final-cta{
+    margin-top:52px; text-align:center; border:1px solid var(--line2); border-radius:18px; padding:40px 24px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+  }
+  .final-cta h2{font-family:"Chakra Petch",sans-serif; font-size:clamp(24px,4vw,34px); margin:0 0 10px; text-transform:uppercase}
+  .final-cta p{color:var(--muted); margin:0 auto 22px; max-width:520px; line-height:1.6}
+  .btn-lime{
+    display:inline-flex; align-items:center; gap:10px; background:var(--lime); color:#101a05; font-weight:700;
+    text-decoration:none; border-radius:12px; padding:14px 28px; font-family:"Chakra Petch",sans-serif; letter-spacing:.05em;
+    border:0; min-height:48px;
+  }
+  .btn-lime:hover{background:#bef264}
+  footer{margin-top:44px; text-align:center; color:var(--faint); font-family:"IBM Plex Mono",monospace; font-size:12.5px; line-height:1.9}
+
+  /* ---------- Panel (dialog) ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:60; background:rgba(4,7,12,.78); backdrop-filter:blur(4px);
+    display:none; align-items:flex-end; justify-content:center; padding:0;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--bg2); border:1px solid var(--line2); border-bottom:0;
+    border-radius:20px 20px 0 0; width:min(880px,100%); max-height:88dvh; overflow-y:auto;
+    padding:26px 26px calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    animation:slideUp .28s ease;
+  }
+  @keyframes slideUp{from{transform:translateY(36px); opacity:0} to{transform:none; opacity:1}}
+  @media (min-width:760px){
+    .overlay{align-items:center; padding:28px}
+    .sheet{border-radius:20px; border-bottom:1px solid var(--line2); max-height:86dvh}
+  }
+  .sheet-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:18px}
+  .sheet-head h2{font-family:"Chakra Petch",sans-serif; font-size:clamp(24px,4vw,32px); margin:0; text-transform:uppercase}
+  .sheet-head .phase-num{margin-top:8px}
+  .sheet-close{
+    margin-left:auto; flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+    background:var(--panel2); border:1px solid var(--line2); color:var(--ink); font-size:18px; line-height:1;
+  }
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(16px); z-index:70;
+    background:var(--panel2); border:1px solid var(--lime); color:var(--ink);
+    font-family:"IBM Plex Mono",monospace; font-size:13.5px; padding:12px 20px; border-radius:12px;
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; max-width:92vw; text-align:center;
+    box-shadow:0 16px 44px rgba(0,0,0,.55);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .toast b{color:var(--lime)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; padding-top:36px}
+    .player-card{max-width:340px}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .xp{display:none}
+    .stage{aspect-ratio:4/5}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="logo"><span class="prompt">keven@devops</span>:~$ ./portfolio<span class="cursor" aria-hidden="true"></span></div>
+    <div class="xp" aria-label="Progresso de exploração">
+      <span>XP</span>
+      <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      <span id="xpText">0/6 fases</span>
+    </div>
+    <div class="mode-toggle" role="group" aria-label="Modo de navegação">
+      <button id="btnPlay" aria-pressed="true">▶ JOGAR</button>
+      <button id="btnRead" aria-pressed="false">LER</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div>
+      <p class="kicker">// PLAYER 1 — PRESSIONE START</p>
+      <h1>Keven Cruz<span class="devops">DevOps</span></h1>
+      <p class="sub">Analista de <strong>Suporte e Infraestrutura de TI</strong> com quase 3 anos de experiência N1/N2, agora levando essa base de redes, servidores e Service Desk para o mundo da <strong>automação e da nuvem</strong>.</p>
+      <div class="chips">
+        <span class="chip">Base <b>Japeri/RJ</b></span>
+        <span class="chip">Experiência <b>quase 3 anos</b></span>
+        <span class="chip">Formação <b>Sistemas de Informação</b></span>
+        <span class="chip">Status <b>buscando a 1ª oportunidade DevOps</b></span>
+      </div>
+    </div>
+    <div class="player-card" aria-label="Cartão do personagem">
+      <p class="p1">★ PLAYER 1 ★</p>
+      <canvas id="heroSprite" width="48" height="60" aria-hidden="true"></canvas>
+      <p class="pname">Keven Marcos Cruz Nery</p>
+      <p class="pclass">Classe: Suporte &amp; Infra → DevOps</p>
+      <div class="hp-row"><span>HP</span><div class="hp-bar"><div class="hp-fill hp"></div></div></div>
+      <div class="hp-row"><span>MP</span><div class="hp-bar"><div class="hp-fill mp"></div></div></div>
+      <div class="hp-row"><span>ST</span><div class="hp-bar"><div class="hp-fill st"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ============ GAME ============ -->
+  <div class="game-shell" id="gameShell">
+    <div class="game-top">
+      <span class="map-name">MAPA 01 — <em>CENTRO DE OPERAÇÕES</em></span>
+      <span class="controls-hint">
+        <span class="kb-only"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou setas para andar</span>
+        <span class="kb-only"><kbd>E</kbd> para interagir</span>
+        <span>Toque num terminal ou use o joystick no celular</span>
+      </span>
+      <span class="quest-log" id="questLog">Missão: explore os 6 terminais</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="game" width="960" height="600" aria-label="Mapa jogável do portfólio. Use WASD ou as setas para andar e E para interagir com os terminais."></canvas>
+      <div class="prompt-bubble" id="promptBubble"></div>
+      <div class="joystick" id="joystick" aria-hidden="true"><div class="nub" id="joystickNub"></div></div>
+      <button class="interact-btn" id="interactBtn" aria-label="Interagir com o terminal próximo">INTERA&shy;GIR</button>
+    </div>
+    <nav class="station-nav" id="stationNav" aria-label="Ir direto para uma fase"></nav>
+  </div>
+
+  <!-- ============ READ MODE ============ -->
+  <main class="read-mode" id="readMode">
+
+    <section class="phase" id="sec-ficha" style="--accent:var(--lime)">
+      <div class="phase-head"><span class="phase-num">FASE 01</span><h2>Ficha do Personagem</h2><p>Quem está por trás do teclado</p></div>
+      <div class="phase-body">
+        <div class="grid2">
+          <div class="card">
+            <ul class="stat-list">
+              <li><span class="k">NOME</span><span class="v">Keven Marcos Cruz Nery</span></li>
+              <li><span class="k">CLASSE</span><span class="v">DevOps (base: Suporte &amp; Infraestrutura)</span></li>
+              <li><span class="k">BASE</span><span class="v">Japeri/RJ</span></li>
+              <li><span class="k">EXPERIÊNCIA</span><span class="v">Quase 3 anos em suporte/infra N1 e N2</span></li>
+              <li><span class="k">FORMAÇÃO</span><span class="v">Sistemas de Informação — concluída</span></li>
+              <li><span class="k">OBJETIVO</span><span class="v">Primeira oportunidade como DevOps</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="attr"><div class="attr-top"><span>Redes de computadores</span><span class="lvl">AUTÔNOMO</span></div><div class="attr-bar"><div class="attr-fill" style="width:88%"></div></div></div>
+            <div class="attr"><div class="attr-top"><span>Windows Server</span><span class="lvl">AUTÔNOMO</span></div><div class="attr-bar"><div class="attr-fill" style="width:85%"></div></div></div>
+            <div class="attr"><div class="attr-top"><span>Service Desk / ITIL</span><span class="lvl">2–3 ANOS</span></div><div class="attr-bar"><div class="attr-fill" style="width:82%"></div></div></div>
+            <div class="attr"><div class="attr-top"><span>Linux</span><span class="lvl">COM APOIO</span></div><div class="attr-bar"><div class="attr-fill mid" style="width:58%"></div></div></div>
+            <div class="attr"><div class="attr-top"><span>SQL Server</span><span class="lvl">COM APOIO</span></div><div class="attr-bar"><div class="attr-fill mid" style="width:55%"></div></div></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <p style="margin:0; color:var(--muted); line-height:1.7; font-size:15.5px">Minha trajetória é de quem resolve problema real: conectividade que cai, usuário travado, equipamento que precisa entrar ou sair do inventário, chamado que não pode estourar o prazo. É essa vivência de operação — diagnosticar causa raiz em vez de só reiniciar e torcer — que estou levando para DevOps: automatizar o repetitivo, versionar a infraestrutura e tratar servidor como código, não como caixa-preta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase" id="sec-poderes" style="--accent:var(--cyan)">
+      <div class="phase-head"><span class="phase-num">FASE 02</span><h2>Poderes</h2><p>Habilidades equipadas e as que estão desbloqueando</p></div>
+      <div class="phase-body">
+        <h3 class="subhead">Equipados <span>— uso no dia a dia da operação</span></h3>
+        <div class="power-grid">
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4M12 11.4 6.2 16.8M12 11.4l5.8 5.4"/></svg></div><h3>Redes</h3><p>Diagnóstico de conectividade, cabeamento, keystones e causa raiz de falhas recorrentes.</p><span class="tag">AUTÔNOMO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><h3>Windows Server</h3><p>Administração de servidores e estações em ambiente corporativo.</p><span class="tag">AUTÔNOMO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M12 19h7"/></svg></div><h3>Linux</h3><p>Terminal, serviços e tarefas administrativas no dia a dia.</p><span class="tag">COM APOIO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>SQL Server</h3><p>Consultas e apoio em rotinas de banco de dados.</p><span class="tag">COM APOIO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>Microsoft 365</h3><p>Administração de usuários, acessos e licenças.</p><span class="tag">OPERAÇÃO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.8 4.7"/></svg></div><h3>Google Workspace</h3><p>Gestão de contas, grupos e permissões de usuários.</p><span class="tag">OPERAÇÃO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></div><h3>GLPI &amp; Jira Service Mgmt</h3><p>Abertura, priorização, acompanhamento e fechamento de chamados.</p><span class="tag">2–3 ANOS</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Gestão de Ativos</h3><p>Inventário, entrega e devolução de notebooks e periféricos, com fornecedores.</p><span class="tag">OPERAÇÃO</span></div>
+          <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M19.5 20a3 3 0 0 1-3 2h-3"/></svg></div><h3>Service Desk &amp; ITIL</h3><p>Atendimento N1/N2 com processo: triagem, SLA e escalonamento.</p><span class="tag">2–3 ANOS</span></div>
+        </div>
+
+        <h3 class="subhead">Em desbloqueio <span>— trilha DevOps: Automação sem Enrolação (Udemy)</span></h3>
+        <div class="power-grid">
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 19Z"/></svg></div><h3>AWS</h3><p>EC2, redes e serviços de nuvem na prática, em laboratório.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 19h6l2-5 3 5h3Z"/></svg></div><h3>Azure</h3><p>Máquinas virtuais e recursos de nuvem Microsoft.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Terraform</h3><p>Infraestrutura como código: provisionar sem clicar em console.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></div><h3>Ansible</h3><p>Automação de configuração de servidores em escala.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3>CI/CD · GitHub Actions</h3><p>Pipelines de build, teste e deploy automatizados.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="5" height="5"/><rect x="9.5" y="10" width="5" height="5"/><rect x="16" y="10" width="5" height="5"/><rect x="9.5" y="4" width="5" height="5"/><path d="M2 18.5c2 1.6 5 2.5 10 2.5s8-.9 10-2.5"/></svg></div><h3>Docker &amp; Kubernetes</h3><p>Contêineres e orquestração de aplicações.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div><h3>Python</h3><p>Scripts para automatizar o trabalho repetitivo da operação.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></div><h3>Monitoramento</h3><p>Observabilidade: saber que caiu antes do usuário ligar.</p><span class="tag">EM DESBLOQUEIO</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase" id="sec-missoes" style="--accent:var(--orange)">
+      <div class="phase-head"><span class="phase-num">FASE 03</span><h2>Missões</h2><p>Projetos reais e as próximas quests</p></div>
+      <div class="phase-body">
+        <div class="mission">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 19Z"/></svg></div>
+          <div>
+            <h3>Servidor NGINX na AWS via User Data</h3>
+            <p>Laboratório em EC2: instância sobe e já nasce servindo página com NGINX, configurada automaticamente pelo script de User Data na inicialização — sem entrar na máquina para instalar nada na mão.</p>
+            <span class="status done">✓ CONCLUÍDA</span>
+          </div>
+        </div>
+        <div class="mission">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4-5 3.4-8.4 4.6"/></svg></div>
+          <div>
+            <h3>Repositório git-devops-automation</h3>
+            <p>Repositório no GitHub onde organizo os estudos e automações da trilha DevOps — versionando scripts e laboratórios desde o começo, como se faz em time de verdade.</p>
+            <span class="status doing">EM ANDAMENTO</span>
+          </div>
+        </div>
+        <div class="mission">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M12 19h7"/></svg></div>
+          <div>
+            <h3>Scripts de limpeza segura (Windows &amp; Ubuntu)</h3>
+            <p>Automação de manutenção que roda primeiro em simulação, sem apagar nada, e só limpa de verdade com confirmação — cache, pacotes órfãos e logs antigos, sem tocar em documentos, downloads ou programas.</p>
+            <span class="status done">✓ CONCLUÍDA</span>
+          </div>
+        </div>
+
+        <h3 class="subhead">Próximas quests <span>— o que vem depois do curso</span></h3>
+        <div class="mission next">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+          <div>
+            <h3>Infraestrutura com Terraform na AWS</h3>
+            <p>Provisionar a infraestrutura inteira como código, do zero ao destroy, com o código publicado no GitHub.</p>
+            <span class="status next">QUEST FUTURA</span>
+          </div>
+        </div>
+        <div class="mission next">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div>
+          <div>
+            <h3>Pipeline CI/CD com GitHub Actions</h3>
+            <p>Do push ao deploy sem intervenção manual: build, testes e entrega automatizados.</p>
+            <span class="status next">QUEST FUTURA</span>
+          </div>
+        </div>
+        <div class="mission next">
+          <div class="m-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="5" height="5"/><rect x="9.5" y="10" width="5" height="5"/><rect x="16" y="10" width="5" height="5"/><rect x="9.5" y="4" width="5" height="5"/><path d="M2 18.5c2 1.6 5 2.5 10 2.5s8-.9 10-2.5"/></svg></div>
+          <div>
+            <h3>Aplicação em Docker no Kubernetes</h3>
+            <p>Containerizar uma aplicação e orquestrá-la em cluster, fechando o ciclo completo da trilha.</p>
+            <span class="status next">QUEST FUTURA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase" id="sec-trofeus" style="--accent:var(--amber)">
+      <div class="phase-head"><span class="phase-num">FASE 04</span><h2>Troféus</h2><p>Conquistas da jornada até aqui</p></div>
+      <div class="phase-body">
+        <div class="grid3">
+          <div class="trophy">
+            <div class="t-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></div>
+            <h3>Cisco Packet Tracer</h3>
+            <p>Curso “Getting Started with Cisco Packet Tracer” da Cisco Networking Academy concluído — simulação de redes na prática.</p>
+            <span class="status done">✓ DESBLOQUEADO</span>
+          </div>
+          <div class="trophy">
+            <div class="t-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.4 3 7.6 7 9.3 4-1.7 7-4.9 7-9.3V5.8Z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg></div>
+            <h3>Hackers do Bem</h3>
+            <p>Inscrito no programa de formação em segurança cibernética — porque quem opera infraestrutura precisa pensar como quem ataca.</p>
+            <span class="status doing">INSCRITO</span>
+          </div>
+          <div class="trophy">
+            <div class="t-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.8 4.7"/></svg></div>
+            <h3>GTER 55</h3>
+            <p>Presença confirmada no encontro do Grupo de Trabalho de Engenharia e Operação de Redes — comunidade de quem opera a internet brasileira.</p>
+            <span class="status doing">PRESENÇA CONFIRMADA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase" id="sec-formacao" style="--accent:var(--pink)">
+      <div class="phase-head"><span class="phase-num">FASE 05</span><h2>Formação</h2><p>A árvore de evolução do personagem</p></div>
+      <div class="phase-body">
+        <div class="card">
+          <div class="edu-item">
+            <span class="edu-badge done">CONCLUÍDA</span>
+            <div>
+              <h3>Bacharelado em Sistemas de Informação</h3>
+              <p>UNIFATECIE. A base teórica por trás da prática: sistemas, redes, banco de dados e gestão de TI.</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-badge doing">EM ANDAMENTO</span>
+            <div>
+              <h3>DevOps: Automação sem Enrolação — Udemy</h3>
+              <p>Trilha completa de DevOps: AWS, Azure, Terraform, Ansible, CI/CD, Docker, Kubernetes, Python e monitoramento, com laboratórios práticos em nuvem.</p>
+            </div>
+          </div>
+          <div class="edu-item">
+            <span class="edu-badge done">CONCLUÍDO</span>
+            <div>
+              <h3>Getting Started with Cisco Packet Tracer</h3>
+              <p>Cisco Networking Academy — fundamentos e simulação de redes de computadores.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase" id="sec-contato" style="--accent:var(--violet)">
+      <div class="phase-head"><span class="phase-num">FASE 06</span><h2>Contato</h2><p>Quer jogar no mesmo time? Chama aí</p></div>
+      <div class="phase-body">
+        <div class="contact-grid">
+          <a class="contact-card" href="https://www.linkedin.com/in/keven-cruz/" target="_blank" rel="noopener">
+            <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3ZM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9Z"/></svg></span>
+            <span><span class="c-label">LINKEDIN</span><span class="c-value">/in/keven-cruz</span></span>
+          </a>
+          <a class="contact-card" href="https://github.com/kevencruz99" target="_blank" rel="noopener">
+            <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3a2.7 2.7 0 0 0-1.1-1.5c-.9-.6.1-.6.1-.6a2.1 2.1 0 0 1 1.6 1 2.2 2.2 0 0 0 3 .9 2.2 2.2 0 0 1 .6-1.4c-2.2-.2-4.6-1.1-4.6-4.9a3.8 3.8 0 0 1 1-2.6 3.6 3.6 0 0 1 .1-2.6s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.6 3.8 3.8 0 0 1 1 2.6c0 3.8-2.4 4.7-4.6 4.9a2.4 2.4 0 0 1 .7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></span>
+            <span><span class="c-label">GITHUB</span><span class="c-value">@kevencruz99</span></span>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/devops.keven" target="_blank" rel="noopener">
+            <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg></span>
+            <span><span class="c-label">INSTAGRAM</span><span class="c-value">@devops.keven</span></span>
+          </a>
+          <button class="contact-card copy-email" type="button" data-email="kevenmarcoscruznery@gmail.com">
+            <span class="c-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+            <span><span class="c-label">E-MAIL — TOQUE PARA COPIAR</span><span class="c-value">kevenmarcoscruznery@gmail.com</span></span>
+          </button>
+        </div>
+        <div class="final-cta">
+          <h2>Pronto para a próxima fase?</h2>
+          <p>Estou em busca da minha primeira oportunidade como DevOps — trazendo quase 3 anos de operação real em suporte e infraestrutura. Se o seu time precisa de alguém que já conhece o chão da operação e está construindo a ponte para a automação, vamos conversar.</p>
+          <a class="btn-lime" href="mailto:kevenmarcoscruznery@gmail.com">Enviar e-mail →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    keven@devops:~$ echo "obrigado pela visita" <br>
+    Portfólio jogável — feito com HTML, CSS e JavaScript · Japeri/RJ
+  </footer>
+</div>
+
+<!-- ============ PANEL ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="phase-num" id="sheetNum">FASE 01</span>
+      <h2 id="sheetTitle">Ficha</h2>
+      <button class="sheet-close" id="sheetClose" aria-label="Fechar painel">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Data ---------- */
+  var STATIONS = [
+    {id:"ficha",    num:"FASE 01", title:"Ficha do Personagem", short:"Ficha",    x:150, y:150, color:"#a3e635"},
+    {id:"poderes",  num:"FASE 02", title:"Poderes",             short:"Poderes",  x:480, y:118, color:"#22d3ee"},
+    {id:"missoes",  num:"FASE 03", title:"Missões",             short:"Missões",  x:810, y:150, color:"#fb923c"},
+    {id:"trofeus",  num:"FASE 04", title:"Troféus",             short:"Troféus",  x:150, y:452, color:"#fbbf24"},
+    {id:"formacao", num:"FASE 05", title:"Formação",            short:"Formação", x:480, y:486, color:"#f472b6"},
+    {id:"contato",  num:"FASE 06", title:"Contato",             short:"Contato",  x:810, y:452, color:"#a78bfa"}
+  ];
+  var visited = {};
+  var visitedCount = 0;
+
+  /* ---------- Sprite (pixel character) ---------- */
+  // 12x15 pixel map. K=hair S=skin E=eye H=hoodie D=dark P=pants B=boots L=lime accent
+  var SPRITE = [
+    "....KKKK....",
+    "..KKKKKKKK..",
+    "..KSSSSSSK..",
+    "..SSSSSSSS..",
+    "..SSESSESS..",
+    "..SSSSSSSS..",
+    "...SSSSSS...",
+    ".HHHHHHHHHH.",
+    "HHHHHHHHHHHH",
+    "HHSHHHHHHSHH",
+    "HHSHHLLHHSHH",
+    ".HH.HHHH.HH.",
+    "....DDDD....",
+    "...PP..PP...",
+    "...PP..PP...",
+    "..BBB..BBB.."
+  ];
+  var PALETTE = {K:"#33415c", S:"#c98a5e", E:"#14100c", H:"#2f7d4f", D:"#245c3a", P:"#2b3a55", B:"#141a26", L:"#a3e635"};
+  function drawSprite(ctx, px, py, scale, dir, bob){
+    var w = 12, h = SPRITE.length;
+    for(var r=0;r<h;r++){
+      var row = SPRITE[r];
+      for(var c=0;c<w;c++){
+        var ch = row[c];
+        if(!ch || ch===".") continue;
+        var col = dir<0 ? (w-1-c) : c;
+        ctx.fillStyle = PALETTE[ch] || "#fff";
+        ctx.fillRect(px + col*scale, py + r*scale + (bob||0), scale, scale);
+      }
+    }
+  }
+  var heroCtx = document.getElementById("heroSprite").getContext("2d");
+  drawSprite(heroCtx, 0, 2, 4, 1, 0);
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(html){
+    toastEl.innerHTML = html;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- Sound (tiny blip, on user gesture) ---------- */
+  var audioCtx = null;
+  function blip(freq){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "square"; o.frequency.value = freq || 660;
+      g.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.14);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.15);
+    }catch(e){}
+  }
+
+  /* ---------- XP / progress ---------- */
+  var xpFill = document.getElementById("xpFill"),
+      xpText = document.getElementById("xpText"),
+      questLog = document.getElementById("questLog");
+  function updateXP(){
+    xpFill.style.width = (visitedCount/STATIONS.length*100) + "%";
+    xpText.textContent = visitedCount + "/" + STATIONS.length + " fases";
+    questLog.textContent = visitedCount === STATIONS.length
+      ? "★ Quest completa! Todas as fases exploradas"
+      : "Missão: explore os terminais (" + visitedCount + "/" + STATIONS.length + ")";
+  }
+
+  /* ---------- Panel ---------- */
+  var overlay = document.getElementById("overlay"),
+      sheetTitle = document.getElementById("sheetTitle"),
+      sheetNum = document.getElementById("sheetNum"),
+      sheetBody = document.getElementById("sheetBody"),
+      sheetClose = document.getElementById("sheetClose"),
+      panelOpen = false;
+
+  function openStation(st){
+    var section = document.getElementById("sec-" + st.id);
+    var body = section ? section.querySelector(".phase-body") : null;
+    sheetTitle.textContent = st.title;
+    sheetNum.textContent = st.num;
+    sheetNum.style.background = st.color;
+    sheetBody.innerHTML = body ? body.innerHTML : "";
+    overlay.classList.add("open");
+    panelOpen = true;
+    sheetClose.focus();
+    blip(660);
+    if(!visited[st.id]){
+      visited[st.id] = true;
+      visitedCount++;
+      updateXP();
+      refreshNav();
+      burst(st.x, st.y, st.color);
+      if(visitedCount === STATIONS.length){
+        setTimeout(function(){ toast("★ <b>Quest completa!</b> Você explorou todas as fases do Keven."); blip(990); }, 350);
+      } else {
+        toast("<b>+" + "XP</b> Fase desbloqueada: " + st.title + " (" + visitedCount + "/" + STATIONS.length + ")");
+      }
+    }
+  }
+  function closePanel(){
+    overlay.classList.remove("open");
+    panelOpen = false;
+  }
+  sheetClose.addEventListener("click", closePanel);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) closePanel(); });
+
+  /* ---------- Station nav ---------- */
+  var nav = document.getElementById("stationNav");
+  STATIONS.forEach(function(st){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.dataset.id = st.id;
+    b.innerHTML = '<span class="dot"></span>' + st.num.replace("FASE ","") + " · " + st.short;
+    b.addEventListener("click", function(){ openStation(st); });
+    nav.appendChild(b);
+  });
+  function refreshNav(){
+    Array.prototype.forEach.call(nav.children, function(b){
+      b.classList.toggle("visited", !!visited[b.dataset.id]);
+    });
+  }
+
+  /* ---------- Mode toggle ---------- */
+  var btnPlay = document.getElementById("btnPlay"), btnRead = document.getElementById("btnRead");
+  function setMode(read){
+    document.body.classList.toggle("reading", read);
+    btnPlay.setAttribute("aria-pressed", String(!read));
+    btnRead.setAttribute("aria-pressed", String(read));
+    if(read){
+      // reading everything counts as exploring
+      STATIONS.forEach(function(st){ visited[st.id] = true; });
+      visitedCount = STATIONS.length;
+      updateXP(); refreshNav();
+      document.getElementById("readMode").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+    } else {
+      document.getElementById("gameShell").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
+    }
+  }
+  btnPlay.addEventListener("click", function(){ setMode(false); });
+  btnRead.addEventListener("click", function(){ setMode(true); });
+
+  /* ---------- Copy email (delegated, works in panel clones too) ---------- */
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".copy-email") : null;
+    if(!btn) return;
+    var email = btn.dataset.email;
+    function done(){ toast("E-mail copiado: <b>" + email + "</b>"); blip(880); }
+    function mailFallback(){
+      var a = document.createElement("a");
+      a.href = "mailto:" + email;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, mailFallback);
+    } else {
+      mailFallback();
+    }
+  });
+
+  /* ---------- Game world ---------- */
+  var canvas = document.getElementById("game"),
+      ctx = canvas.getContext("2d"),
+      W = 960, H = 600;
+  var player = {x:480, y:310, r:16, dir:1, moving:false, walkT:0};
+  var keys = {};
+  var joyVec = {x:0, y:0};
+  var obstacles = [
+    {x:268, y:238, w:104, h:34}, {x:588, y:238, w:104, h:34},
+    {x:268, y:352, w:104, h:34}, {x:588, y:352, w:104, h:34},
+    {x:438, y:196, w:84, h:28},  {x:438, y:392, w:84, h:28}
+  ];
+  var particles = [];
+  function burst(x, y, color){
+    if(reduced) return;
+    for(var i=0;i<26;i++){
+      var a = Math.random()*Math.PI*2, sp = 40 + Math.random()*130;
+      particles.push({x:x, y:y-20, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 60, life:0.9, color:color, size:3+Math.random()*4});
+    }
+  }
+  var dust = [];
+  for(var i=0;i<46;i++) dust.push({x:Math.random()*W, y:Math.random()*H, s:1+Math.random()*2, v:4+Math.random()*10});
+
+  function nearestStation(){
+    var best = null, bestD = 92;
+    STATIONS.forEach(function(st){
+      var dx = player.x - st.x, dy = player.y - (st.y + 34);
+      var d = Math.sqrt(dx*dx + dy*dy);
+      if(d < bestD){ bestD = d; best = st; }
+    });
+    return best;
+  }
+
+  var promptBubble = document.getElementById("promptBubble"),
+      interactBtn = document.getElementById("interactBtn");
+  var currentNear = null;
+
+  function tryInteract(){
+    if(panelOpen) return;
+    if(currentNear) openStation(currentNear);
+    else toast("Chegue perto de um terminal para interagir — ou toque nele.");
+  }
+  interactBtn.addEventListener("click", tryInteract);
+
+  /* keyboard */
+  document.addEventListener("keydown", function(e){
+    var k = e.key.toLowerCase();
+    if(k === "escape" && panelOpen){ closePanel(); return; }
+    if(document.body.classList.contains("reading")) return;
+    if(["arrowup","arrowdown","arrowleft","arrowright"," "].indexOf(k) !== -1 && !panelOpen){
+      // only hijack arrows when the game is on screen
+      var rect = canvas.getBoundingClientRect();
+      if(rect.bottom > 0 && rect.top < window.innerHeight) e.preventDefault();
+    }
+    keys[k] = true;
+    if((k === "e" || k === "enter") && !panelOpen){
+      var tag = (document.activeElement || {}).tagName;
+      if(tag !== "BUTTON" && tag !== "A") tryInteract();
+    }
+  });
+  document.addEventListener("keyup", function(e){ keys[e.key.toLowerCase()] = false; });
+
+  /* click / tap a station */
+  canvas.addEventListener("pointerdown", function(e){
+    var rect = canvas.getBoundingClientRect();
+    var x = (e.clientX - rect.left) / rect.width * W;
+    var y = (e.clientY - rect.top) / rect.height * H;
+    for(var i=0;i<STATIONS.length;i++){
+      var st = STATIONS[i];
+      if(Math.abs(x - st.x) < 62 && y > st.y - 66 && y < st.y + 52){
+        openStation(st);
+        return;
+      }
+    }
+  });
+
+  /* joystick */
+  var joy = document.getElementById("joystick"), nub = document.getElementById("joystickNub");
+  var joyActive = false;
+  function joyMove(e){
+    var rect = joy.getBoundingClientRect();
+    var cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+    var dx = e.clientX - cx, dy = e.clientY - cy;
+    var max = rect.width/2 - 14;
+    var d = Math.sqrt(dx*dx + dy*dy);
+    if(d > max){ dx = dx/d*max; dy = dy/d*max; }
+    nub.style.transform = "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px))";
+    joyVec.x = dx/max; joyVec.y = dy/max;
+    if(Math.abs(joyVec.x) < 0.14) joyVec.x = 0;
+    if(Math.abs(joyVec.y) < 0.14) joyVec.y = 0;
+  }
+  function joyEnd(){
+    joyActive = false; joyVec.x = 0; joyVec.y = 0;
+    nub.style.transform = "translate(-50%,-50%)";
+  }
+  joy.addEventListener("pointerdown", function(e){ joyActive = true; joy.setPointerCapture(e.pointerId); joyMove(e); e.preventDefault(); });
+  joy.addEventListener("pointermove", function(e){ if(joyActive) joyMove(e); });
+  joy.addEventListener("pointerup", joyEnd);
+  joy.addEventListener("pointercancel", joyEnd);
+
+  /* ---------- Drawing ---------- */
+  function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+  var ICONS = {
+    ficha:    function(x,y,c){ ctx.strokeStyle=c; ctx.lineWidth=3; roundRect(x-11,y-13,22,26,4); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y-4,4.4,0,7); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y+11,7,Math.PI*1.15,Math.PI*1.85); ctx.stroke(); },
+    poderes:  function(x,y,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x+3,y-15); ctx.lineTo(x-8,y+3); ctx.lineTo(x-1,y+3); ctx.lineTo(x-3,y+15); ctx.lineTo(x+8,y-3); ctx.lineTo(x+1,y-3); ctx.closePath(); ctx.fill(); },
+    missoes:  function(x,y,c){ ctx.strokeStyle=c; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(x,y,12,0,7); ctx.stroke(); ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.stroke(); ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,2.4,0,7); ctx.fill(); },
+    trofeus:  function(x,y,c){ ctx.strokeStyle=c; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x-9,y-13); ctx.lineTo(x+9,y-13); ctx.lineTo(x+7,y-1); ctx.quadraticCurveTo(x,y+6,x-7,y-1); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x,y+5); ctx.lineTo(x,y+11); ctx.moveTo(x-7,y+14); ctx.lineTo(x+7,y+14); ctx.stroke(); },
+    formacao: function(x,y,c){ ctx.strokeStyle=c; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,y-10); ctx.lineTo(x+15,y-3); ctx.lineTo(x,y+4); ctx.lineTo(x-15,y-3); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-8,y+1); ctx.lineTo(x-8,y+9); ctx.quadraticCurveTo(x,y+14,x+8,y+9); ctx.lineTo(x+8,y+1); ctx.stroke(); },
+    contato:  function(x,y,c){ ctx.strokeStyle=c; ctx.lineWidth=3; roundRect(x-14,y-10,28,20,4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x-13,y-8); ctx.lineTo(x,y+3); ctx.lineTo(x+13,y-8); ctx.stroke(); }
+  };
+
+  function drawStation(st, t, near){
+    var x = st.x, y = st.y;
+    var pulse = reduced ? 0 : Math.sin(t/420 + x) * 3;
+    // floor pad
+    ctx.fillStyle = near ? "rgba(163,230,53,.14)" : "rgba(255,255,255,.035)";
+    ctx.strokeStyle = near ? "#a3e635" : "rgba(147,164,188,.28)";
+    ctx.lineWidth = near ? 2 : 1.4;
+    ctx.beginPath(); ctx.ellipse(x, y+40, 56, 17, 0, 0, 7); ctx.fill(); ctx.stroke();
+    // terminal body
+    ctx.fillStyle = "#101a2c";
+    ctx.strokeStyle = st.color; ctx.lineWidth = 2.2;
+    roundRect(x-34, y-48+pulse*0.4, 68, 76, 9); ctx.fill(); ctx.stroke();
+    // screen
+    ctx.fillStyle = "#0a1220";
+    roundRect(x-26, y-40+pulse*0.4, 52, 44, 6); ctx.fill();
+    ICONS[st.id](x, y-18+pulse*0.4, st.color);
+    // stand + status LED
+    ctx.fillStyle = "#1a2942"; ctx.fillRect(x-5, y+28+pulse*0.4, 10, 8);
+    ctx.fillStyle = visited[st.id] ? "#a3e635" : "#fbbf24";
+    if(!visited[st.id] && !reduced && Math.sin(t/260 + x) > 0.4) ctx.fillStyle = "#7a5b10";
+    ctx.beginPath(); ctx.arc(x+24, y+16+pulse*0.4, 3.6, 0, 7); ctx.fill();
+    // label
+    ctx.font = "700 16px 'Chakra Petch', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillStyle = near ? "#ffffff" : "#c7d3e6";
+    ctx.fillText(st.short.toUpperCase(), x, y+74);
+    ctx.font = "600 10.5px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = visited[st.id] ? "#a3e635" : "#5f718c";
+    ctx.fillText(visited[st.id] ? "✓ EXPLORADO" : st.num, x, y+90);
+    // floating marker
+    if(!visited[st.id]){
+      var my = y-72 + pulse;
+      ctx.fillStyle = st.color;
+      ctx.beginPath(); ctx.moveTo(x-8,my); ctx.lineTo(x+8,my); ctx.lineTo(x,my+11); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  function draw(t){
+    // floor
+    ctx.fillStyle = "#0a101c"; ctx.fillRect(0,0,W,H);
+    var tile = 48;
+    for(var gx=0; gx<W/tile; gx++){
+      for(var gy=0; gy<H/tile; gy++){
+        if((gx+gy)%2===0){ ctx.fillStyle = "rgba(255,255,255,.022)"; ctx.fillRect(gx*tile, gy*tile, tile, tile); }
+      }
+    }
+    ctx.strokeStyle = "rgba(42,61,92,.35)"; ctx.lineWidth = 1;
+    for(var i=0;i<=W/tile;i++){ ctx.beginPath(); ctx.moveTo(i*tile,0); ctx.lineTo(i*tile,H); ctx.stroke(); }
+    for(var j=0;j<=H/tile;j++){ ctx.beginPath(); ctx.moveTo(0,j*tile); ctx.lineTo(W,j*tile); ctx.stroke(); }
+    // paths between stations
+    ctx.strokeStyle = "rgba(163,230,53,.16)"; ctx.lineWidth = 3; ctx.setLineDash([8,9]);
+    ctx.beginPath();
+    ctx.moveTo(STATIONS[0].x, STATIONS[0].y+40);
+    ctx.lineTo(STATIONS[1].x, STATIONS[1].y+40);
+    ctx.lineTo(STATIONS[2].x, STATIONS[2].y+40);
+    ctx.lineTo(STATIONS[5].x, STATIONS[5].y+40);
+    ctx.lineTo(STATIONS[4].x, STATIONS[4].y+40);
+    ctx.lineTo(STATIONS[3].x, STATIONS[3].y+40);
+    ctx.closePath(); ctx.stroke();
+    ctx.setLineDash([]);
+    // server racks
+    obstacles.forEach(function(o, idx){
+      ctx.fillStyle = "#0e1728"; ctx.strokeStyle = "#24365a"; ctx.lineWidth = 1.6;
+      roundRect(o.x, o.y, o.w, o.h, 6); ctx.fill(); ctx.stroke();
+      for(var s=0;s<3;s++){
+        ctx.strokeStyle = "rgba(42,61,92,.7)";
+        ctx.beginPath(); ctx.moveTo(o.x+8, o.y+8+s*9); ctx.lineTo(o.x+o.w-26, o.y+8+s*9); ctx.stroke();
+      }
+      for(var led=0; led<3; led++){
+        var on = reduced || Math.sin(t/300 + idx*2 + led*1.7) > -0.2;
+        ctx.fillStyle = on ? (led===1 ? "#22d3ee" : "#a3e635") : "#22344f";
+        ctx.beginPath(); ctx.arc(o.x+o.w-12, o.y+9+led*9, 2.6, 0, 7); ctx.fill();
+      }
+    });
+    // dust
+    if(!reduced){
+      ctx.fillStyle = "rgba(147,164,188,.35)";
+      dust.forEach(function(d){
+        d.y -= d.v*0.016; if(d.y < -4){ d.y = H+4; d.x = Math.random()*W; }
+        ctx.fillRect(d.x, d.y, d.s, d.s);
+      });
+    }
+    // stations (sorted so lower ones draw last)
+    var sorted = STATIONS.slice().sort(function(a,b){ return a.y-b.y; });
+    sorted.forEach(function(st){ drawStation(st, t, currentNear === st); });
+    // player shadow + sprite
+    ctx.fillStyle = "rgba(0,0,0,.45)";
+    ctx.beginPath(); ctx.ellipse(player.x, player.y+26, 17, 6, 0, 0, 7); ctx.fill();
+    var bob = player.moving && !reduced ? Math.abs(Math.sin(player.walkT*11))*3 : 0;
+    drawSprite(ctx, player.x-21, player.y-30-bob, 3.5, player.dir, 0);
+    // particles
+    particles = particles.filter(function(p){ return p.life > 0; });
+    particles.forEach(function(p){
+      p.life -= 0.016; p.x += p.vx*0.016; p.y += p.vy*0.016; p.vy += 260*0.016;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+      ctx.globalAlpha = 1;
+    });
+    // wall frame
+    ctx.strokeStyle = "#2a3d5c"; ctx.lineWidth = 4; ctx.strokeRect(2,2,W-4,H-4);
+  }
+
+  function collide(nx, ny){
+    if(nx < 30 || nx > W-30 || ny < 44 || ny > H-30) return true;
+    for(var i=0;i<obstacles.length;i++){
+      var o = obstacles[i];
+      if(nx+14 > o.x && nx-14 < o.x+o.w && ny+18 > o.y && ny-6 < o.y+o.h) return true;
+    }
+    return false;
+  }
+
+  var last = performance.now();
+  function loop(now){
+    var dt = Math.min((now-last)/1000, 0.05); last = now;
+    if(!panelOpen && !document.body.classList.contains("reading")){
+      var vx = 0, vy = 0;
+      if(keys["a"] || keys["arrowleft"]) vx -= 1;
+      if(keys["d"] || keys["arrowright"]) vx += 1;
+      if(keys["w"] || keys["arrowup"]) vy -= 1;
+      if(keys["s"] || keys["arrowdown"]) vy += 1;
+      vx += joyVec.x; vy += joyVec.y;
+      var mag = Math.sqrt(vx*vx + vy*vy);
+      player.moving = mag > 0.08;
+      if(player.moving){
+        if(mag > 1){ vx/=mag; vy/=mag; }
+        var speed = 235;
+        var nx = player.x + vx*speed*dt;
+        var ny = player.y + vy*speed*dt;
+        if(!collide(nx, player.y)) player.x = nx;
+        if(!collide(player.x, ny)) player.y = ny;
+        if(vx !== 0) player.dir = vx < 0 ? -1 : 1;
+        player.walkT += dt;
+      }
+      var near = nearestStation();
+      if(near !== currentNear){
+        currentNear = near;
+        if(near){
+          promptBubble.innerHTML = "<b>E</b> — Abrir " + near.title;
+          promptBubble.classList.add("show");
+          interactBtn.classList.add("ready");
+        } else {
+          promptBubble.classList.remove("show");
+          interactBtn.classList.remove("ready");
+        }
+      }
+    }
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+  updateXP();
+  requestAnimationFrame(loop);
+
+  /* welcome hint */
+  setTimeout(function(){
+    if(visitedCount === 0 && !document.body.classList.contains("reading")){
+      toast("Ande com <b>WASD</b> ou o joystick e aperte <b>E</b> num terminal. Sem tempo? Toque em <b>LER</b>.");
+    }
+  }, 900);
+})();
+</script>
+</body>
+</html>
