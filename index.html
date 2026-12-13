@@ -311,6 +311,64 @@
     .mode-toggle button{min-height:48px; padding:10px 20px}
     .sheet-close{width:48px; height:48px}
   }
+  /* Celular: cards compactos — vários por tela, sem o avaliador arrastar tanto.
+     Ícone e título na mesma linha, menos padding, texto menor e Poderes em 2 colunas.
+     Vale também dentro do painel do jogo (mesma marcação). Desktop intacto. */
+  @media (max-width:640px){
+    .wrap{padding:0 16px 48px}
+    section.phase{padding:28px 0 4px}
+    .phase-head{gap:10px; margin-bottom:14px}
+    .phase-head h2{font-size:26px}
+    .phase-head p{font-size:13.5px}
+    .subhead{font-size:16.5px; margin:22px 0 10px}
+    .subhead span{font-size:12.5px}
+    .card{padding:16px}
+    .sheet{padding:20px 16px calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+    .sheet-head{margin-bottom:12px}
+    .grid2,.grid3{gap:10px}
+
+    .power-grid{grid-template-columns:1fr 1fr; gap:10px}
+    .power{
+      display:grid; grid-template-columns:32px 1fr; align-items:center;
+      column-gap:9px; row-gap:7px; padding:12px; border-radius:12px;
+    }
+    .power .icon{width:32px; height:32px; border-radius:8px; margin:0}
+    .power .icon svg{width:18px; height:18px}
+    .power h3{margin:0; font-size:14.5px; line-height:1.2}
+    .power p{grid-column:1/-1; font-size:12.5px; line-height:1.45}
+    .power .tag{grid-column:1/-1; justify-self:start; margin-top:1px; font-size:9.5px; padding:2px 7px; letter-spacing:.04em}
+
+    .mission{gap:12px; padding:14px; margin-bottom:10px; border-radius:12px}
+    .mission .m-icon{flex-basis:36px; width:36px; height:36px; border-radius:9px}
+    .mission .m-icon svg{width:20px; height:20px}
+    .mission h3{margin:0 0 4px; font-size:15.5px; line-height:1.25}
+    .mission p{font-size:13px; line-height:1.5}
+    .status{margin-top:8px; font-size:10px; padding:2px 8px}
+
+    .trophy{
+      display:grid; grid-template-columns:38px 1fr; align-items:center;
+      column-gap:11px; row-gap:6px; padding:14px; border-radius:12px;
+    }
+    .trophy .t-icon{width:38px; height:38px; margin:0}
+    .trophy .t-icon svg{width:20px; height:20px}
+    .trophy h3{margin:0; font-size:15.5px; line-height:1.25}
+    .trophy p{grid-column:1/-1; font-size:13px; line-height:1.5}
+    .trophy .status{grid-column:1/-1; justify-self:start; margin-top:2px}
+
+    .contact-grid{gap:10px}
+    .contact-card{padding:13px 14px; gap:11px; border-radius:12px}
+    .contact-card .c-icon{flex-basis:38px; width:38px; height:38px}
+    .edu-item{gap:12px; padding:14px 0}
+    .edu-item h3{font-size:15.5px}
+    .edu-item p{font-size:13.5px; line-height:1.5}
+    .stat-list li{padding:8px 0; font-size:14px}
+    .attr{margin-bottom:12px}
+  }
+  @media (max-width:360px){
+    .power{padding:10px; column-gap:7px}
+    .power h3{font-size:13.5px}
+    .power p{font-size:12px}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
     html{scroll-behavior:auto}
@@ -412,7 +470,7 @@
     </section>
 
     <section class="phase" id="sec-poderes" style="--accent:var(--cyan)">
-      <div class="phase-head"><span class="phase-num">FASE 02</span><h2>Poderes</h2><p>Habilidades equipadas e as que estão desbloqueando</p></div>
+      <div class="phase-head"><span class="phase-num">FASE 02</span><h2>Poderes</h2><p>Habilidades equipadas e as que estão em evolução</p></div>
       <div class="phase-body">
         <h3 class="subhead">Equipados <span>— uso no dia a dia da operação</span></h3>
         <div class="power-grid">
@@ -427,16 +485,16 @@
           <div class="power"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M19.5 20a3 3 0 0 1-3 2h-3"/></svg></div><h3>Service Desk &amp; ITIL</h3><p>Atendimento N1/N2 com processo: triagem, SLA e escalonamento.</p><span class="tag">2–3 ANOS</span></div>
         </div>
 
-        <h3 class="subhead">Em desbloqueio <span>— trilha DevOps: Automação sem Enrolação (Udemy)</span></h3>
+        <h3 class="subhead">Em evolução <span>— trilha DevOps: Automação sem Enrolação (Udemy)</span></h3>
         <div class="power-grid">
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 19Z"/></svg></div><h3>AWS</h3><p>EC2, redes e serviços de nuvem na prática, em laboratório.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 19h6l2-5 3 5h3Z"/></svg></div><h3>Azure</h3><p>Máquinas virtuais e recursos de nuvem Microsoft.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Terraform</h3><p>Infraestrutura como código: provisionar sem clicar em console.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></div><h3>Ansible</h3><p>Automação de configuração de servidores em escala.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3>CI/CD · GitHub Actions</h3><p>Pipelines de build, teste e deploy automatizados.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="5" height="5"/><rect x="9.5" y="10" width="5" height="5"/><rect x="16" y="10" width="5" height="5"/><rect x="9.5" y="4" width="5" height="5"/><path d="M2 18.5c2 1.6 5 2.5 10 2.5s8-.9 10-2.5"/></svg></div><h3>Docker &amp; Kubernetes</h3><p>Contêineres e orquestração de aplicações.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div><h3>Python</h3><p>Scripts para automatizar o trabalho repetitivo da operação.</p><span class="tag">EM DESBLOQUEIO</span></div>
-          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></div><h3>Monitoramento</h3><p>Observabilidade: saber que caiu antes do usuário ligar.</p><span class="tag">EM DESBLOQUEIO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 8.6 4.8 4.8 0 0 0 6.5 19Z"/></svg></div><h3>AWS</h3><p>EC2, redes e serviços de nuvem na prática, em laboratório.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 19h6l2-5 3 5h3Z"/></svg></div><h3>Azure</h3><p>Máquinas virtuais e recursos de nuvem Microsoft.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div><h3>Terraform</h3><p>Infraestrutura como código: provisionar sem clicar em console.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></div><h3>Ansible</h3><p>Automação de configuração de servidores em escala.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></div><h3>CI/CD · GitHub Actions</h3><p>Pipelines de build, teste e deploy automatizados.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="5" height="5"/><rect x="9.5" y="10" width="5" height="5"/><rect x="16" y="10" width="5" height="5"/><rect x="9.5" y="4" width="5" height="5"/><path d="M2 18.5c2 1.6 5 2.5 10 2.5s8-.9 10-2.5"/></svg></div><h3>Docker &amp; Kubernetes</h3><p>Contêineres e orquestração de aplicações.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6M16 6l5 6-5 6"/></svg></div><h3>Python</h3><p>Scripts para automatizar o trabalho repetitivo da operação.</p><span class="tag">EM EVOLUÇÃO</span></div>
+          <div class="power locked"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 4 14L16 12h5"/></svg></div><h3>Monitoramento</h3><p>Observabilidade: saber que caiu antes do usuário ligar.</p><span class="tag">EM EVOLUÇÃO</span></div>
         </div>
       </div>
     </section>
